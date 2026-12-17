@@ -1,0 +1,28 @@
+# Everything here is decided at compile time, but only an optimistic
+# analysis can see it: k is assigned 7 on every trip round the loop, and
+# the branch on `big` is never taken. SCCP folds the loop body down to the
+# counter and the final return to a literal.
+func main(n) {
+entry:
+  k = 7
+  i = 0
+  jmp head
+head:
+  c = lt i n
+  br c body exit
+body:
+  big = gt k 100
+  br big weird normal
+weird:
+  k = add k 1
+  jmp latch
+normal:
+  k = mul k 1
+  jmp latch
+latch:
+  i = add i 1
+  jmp head
+exit:
+  r = mul k 6
+  ret r
+}
