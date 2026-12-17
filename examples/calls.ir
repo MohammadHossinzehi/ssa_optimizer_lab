@@ -1,0 +1,31 @@
+# Recursion through `call`; main prints the first few Fibonacci numbers.
+func fib(n) {
+entry:
+  small = lt n 2
+  br small base rec
+base:
+  ret n
+rec:
+  a = sub n 1
+  b = sub n 2
+  x = call fib a
+  y = call fib b
+  r = add x y
+  ret r
+}
+
+func main(count) {
+entry:
+  i = 0
+  jmp head
+head:
+  c = lt i count
+  br c body exit
+body:
+  f = call fib i
+  print f
+  i = add i 1
+  jmp head
+exit:
+  ret i
+}
