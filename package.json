@@ -1,0 +1,14 @@
+{
+  "name": "ssa_optimizer_lab",
+  "version": "1.0.0",
+  "description": "SSA construction, optimisation and destruction from first principles in zero dependency JavaScript",
+  "main": "src/index.js",
+  "bin": { "ssa_lab": "bin/ssa_lab.js" },
+  "scripts": {
+    "test": "node --test",
+    "fuzz": "node bin/ssa_lab.js fuzz 2000"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["compiler", "ssa", "dominators", "sccp", "gvn", "optimization"],
+  "license": "MIT"
+}
