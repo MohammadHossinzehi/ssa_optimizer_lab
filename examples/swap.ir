@@ -1,0 +1,18 @@
+# Already in SSA form. The two phis in `loop` swap a and b on every
+# iteration; leaving SSA needs a parallel copy with a temporary to get
+# this right (the "swap problem").
+func swap(n) {
+entry:
+  jmp loop
+loop:
+  a = phi entry:1, loop:b
+  b = phi entry:2, loop:a
+  i = phi entry:0, loop:j
+  j = add i 1
+  c = lt j n
+  br c loop exit
+exit:
+  r = mul a 10
+  s = add r b
+  ret s
+}
