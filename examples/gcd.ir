@@ -1,0 +1,16 @@
+# Euclid's algorithm. Variables are reassigned freely: this is ordinary,
+# non SSA input. `ssa_lab ssa` shows the phis construction inserts.
+func gcd(a, b) {
+entry:
+  jmp loop
+loop:
+  z = eq b 0
+  br z done body
+body:
+  t = mod a b
+  a = b
+  b = t
+  jmp loop
+done:
+  ret a
+}
