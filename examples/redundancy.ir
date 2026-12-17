@@ -1,0 +1,22 @@
+# Common subexpressions across blocks, algebraic identities and dead code.
+func poly(x, y) {
+entry:
+  s = add x y
+  t = add y x          # same value as s (commutative)
+  z = sub t t          # always 0
+  w = add s z          # so w is s
+  c = gt x 0
+  br c pos neg
+pos:
+  u = add x y          # dominated by s: redundant
+  dead = mul u 1000    # never used
+  print u
+  jmp out
+neg:
+  v = mul w 1
+  print v
+  jmp out
+out:
+  r = mul s s
+  ret r
+}
